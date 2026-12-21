@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { State, City, IState, ICity } from "country-state-city";
 import { ChevronDown, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -23,28 +23,17 @@ export function LocationSelector({
     showIcons = true,
 }: LocationSelectorProps) {
     const countryCode = "NG"; // Default to Nigeria
-    const [states, setStates] = useState<IState[]>([]);
-    const [cities, setCities] = useState<ICity[]>([]);
     const [selectedState, setSelectedState] = useState(initialState);
     const [selectedCity, setSelectedCity] = useState(initialCity);
 
-    useEffect(() => {
-        setStates(State.getStatesOfCountry(countryCode));
-    }, []);
+    const states = useMemo<IState[]>(() => State.getStatesOfCountry(countryCode), [countryCode]);
 
-    useEffect(() => {
-        if (selectedState) {
-            // Find the state code for the selected state name
-            const stateObj = states.find(s => s.name === selectedState);
-            if (stateObj) {
-                setCities(City.getCitiesOfState(countryCode, stateObj.isoCode));
-            } else {
-                setCities([]);
-            }
-        } else {
-            setCities([]);
-        }
-    }, [selectedState, states]);
+    const cities = useMemo<ICity[]>(() => {
+        if (!selectedState) return [];
+        // Find the state code for the selected state name
+        const stateObj = states.find(s => s.name === selectedState);
+        return stateObj ? City.getCitiesOfState(countryCode, stateObj.isoCode) : [];
+    }, [selectedState, states, countryCode]);
 
     const handleStateChange = (stateName: string) => {
         setSelectedState(stateName);

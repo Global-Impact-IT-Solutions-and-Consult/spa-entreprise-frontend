@@ -14,11 +14,18 @@ import { businessService } from '@/services/business.service';
 import { notificationService } from '@/services/notification.service';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { isAxiosError } from 'axios';
 import { isBusinessPending, businessStatusBadge } from '@/lib/dashboard-status';
 import { DashboardMobileHero } from '@/components/dashboard/dashboard-mobile-hero';
 import { BusinessProfileSheet } from '@/components/dashboard/business-profile-sheet';
 import { useLogout } from '@/hooks/use-logout';
+import { BusinessWorkspace } from '@/components/dashboard/business-workspace';
+import { workspace, type WorkspaceStaff } from '@/services/workspace.service';
+import { DM_Sans, Manrope } from 'next/font/google';
+
+const workspaceSans = DM_Sans({ subsets: ['latin'], variable: '--workspace-sans' });
+const workspaceHeading = Manrope({ subsets: ['latin'], variable: '--workspace-heading' });
 
 export default function DashboardLayout({
   children,
@@ -27,7 +34,7 @@ export default function DashboardLayout({
 }) {
   const { user, updateUser } = useAuthStore();
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const business = user?.businesses?.[0];
+  const business = user?.businesses?.[0] ?? user?.business;
   const isPending = isBusinessPending(business?.status);
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
 
@@ -35,7 +42,45 @@ export default function DashboardLayout({
   // dashboard home route only; every other dashboard route keeps its existing
   // chrome untouched on all breakpoints.
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === '/dashboard';
+  const [access, setAccess] = useState<{ userId: string; profile?: WorkspaceStaff; error?: boolean }>();
+  const [accessAttempt, setAccessAttempt] = useState(0);
+  const currentAccess = access?.userId === user?.id ? access : undefined;
+  const member = currentAccess?.profile;
+  const [workspaceId, setWorkspaceId] = useState('');
+  const branches = (user?.businesses ?? (business ? [business] : [])).filter(row => row.status?.toLowerCase() === 'approved');
+  const branch = branches.find(row => row.id === workspaceId) ?? branches[0];
+  const role = user?.role;
+  const userId = user?.id;
+  useEffect(() => {
+    if (role === 'admin') router.replace('/admin');
+  }, [role, router]);
+
+  useEffect(() => {
+    if (!isHome || !isAuthenticated || !userId || role === 'admin') return;
+    let active = true;
+    async function loadAccess(id: string) {
+      try {
+        if (role === 'business') {
+          const businesses = await businessService.getMyBusinesses();
+          if (!active) return;
+          updateUser({ businesses });
+          if (businesses.some(row => row.status?.toLowerCase() === 'approved')) {
+            setAccess({ userId: id });
+            return;
+          }
+        }
+        const profile = await workspace.me();
+        if (active) setAccess({ userId: id, profile });
+      } catch (error) {
+        const status = isAxiosError(error) ? error.response?.status : undefined;
+        if (active) setAccess({ userId: id, error: status !== 404 && status !== 403 });
+      }
+    }
+    void loadAccess(userId);
+    return () => { active = false; };
+  }, [isHome, isAuthenticated, userId, role, accessAttempt, updateUser]);
   const [isBusinessProfileOpen, setIsBusinessProfileOpen] = useState(false);
 
   // Desktop: the header avatar opens a dropdown instead of the mobile Sheet.
@@ -61,7 +106,7 @@ export default function DashboardLayout({
 
   useEffect(() => {
     const refreshUserData = async () => {
-      if (!isAuthenticated || !business?.id) return;
+      if (isHome || !isAuthenticated || !business?.id) return;
       try {
         const refreshedUser = await authService.getCurrentUser();
         updateUser(refreshedUser);
@@ -71,7 +116,7 @@ export default function DashboardLayout({
     };
 
     refreshUserData();
-  }, [business?.id]);
+  }, [business?.id, isHome, isAuthenticated, updateUser]);
 
   const fetchNotifications = async () => {
     try {
@@ -153,6 +198,35 @@ export default function DashboardLayout({
       return type.includes('system') || type.includes('alert');
     return true;
   });
+
+  const currentId = branch?.id ?? member?.businessId;
+  if (role === 'admin') return null;
+  if (isHome && (!user || (isAuthenticated && !currentAccess))) {
+    return <main className="p-8"><p role="status">Loading business workspace...</p>
+      {!isAuthenticated && <Link href="/auth/login" className="mt-3 inline-block underline">Sign in</Link>}
+    </main>;
+  }
+  if (isHome && isAuthenticated && (currentAccess?.error || (!currentId && !isPending))) {
+    return <main className="mx-auto max-w-xl p-8">
+      <h1 className="mb-3 text-2xl font-bold">Business workspace</h1>
+      {currentAccess?.error ? <>
+        <p role="alert">Could not load business access.</p>
+        <Button className="mt-4" onClick={() => { setAccess(undefined); setAccessAttempt(n => n + 1); }}>Retry</Button>
+      </> : <>
+        <p>{business ? 'This business is not approved for workspace access.' : 'No approved business or active staff account is linked to this login.'}</p>
+        {role === 'business' && !business && <Link className="mt-4 inline-block underline" href="/onboarding/business-info">Set up a business</Link>}
+      </>}
+      <div className="mt-6 flex gap-4">
+        <Link href="/" className="underline">Back to iBookam</Link>
+        <button className="underline" disabled={isLoggingOut} onClick={handleLogout}>Sign out</button>
+      </div>
+    </main>;
+  }
+  if (isHome && isAuthenticated && currentId) {
+    return <div className={`${workspaceSans.variable} ${workspaceHeading.variable}`}>
+      <BusinessWorkspace key={currentId} businessId={currentId} businessName={branch?.businessName ?? member?.businessName ?? 'Business workspace'} member={branch ? undefined : member} branches={branches} onBranchChange={setWorkspaceId}/>
+    </div>;
+  }
 
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden">

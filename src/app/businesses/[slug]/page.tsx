@@ -95,9 +95,9 @@ export default function BusinessDetailsPage() {
                         count: count as number
                     }))
                 });
-            } catch (err: any) {
+            } catch (err: unknown) {
                 console.error("Error fetching business profile data:", err);
-                setError(err.message || "Failed to load business profile. Please try again later.");
+                setError((err instanceof Error && err.message) || "Failed to load business profile. Please try again later.");
             } finally {
                 setLoading(false);
             }

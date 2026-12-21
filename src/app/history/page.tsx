@@ -18,11 +18,14 @@ import { useOnlineStatus } from "@/hooks/use-online-status";
 import { isNetworkError } from "@/lib/api";
 import { OfflineFallback } from "@/components/offline-fallback";
 
+type HistoryService = React.ComponentProps<typeof HistoryServiceCard>["booking"];
+type HistoryBusiness = React.ComponentProps<typeof HistoryBusinessCard>["business"];
+
 export default function HistoryPage() {
     const { isAuthenticated } = useAuthStore();
     const [activeTab, setActiveTab] = useState<"businesses" | "services">("businesses");
-    const [historyServices, setHistoryServices] = useState<any[]>([]);
-    const [historyBusinesses, setHistoryBusinesses] = useState<any[]>([]);
+    const [historyServices, setHistoryServices] = useState<HistoryService[]>([]);
+    const [historyBusinesses, setHistoryBusinesses] = useState<HistoryBusiness[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const isOnline = useOnlineStatus();
 
@@ -62,7 +65,7 @@ export default function HistoryPage() {
                     return {
                         id: biz.id,
                         name: biz.businessName,
-                        location: biz.addressDetails?.city?.name || (typeof biz.city === 'string' ? biz.city : (biz.city as any)?.name) || "Lagos",
+                        location: biz.addressDetails?.city?.name || (typeof biz.city === 'string' ? biz.city : biz.city?.name) || "Lagos",
                         description: biz.description,
                         imageUrl: biz.primaryImageUrl,
                         relativeTime: formatDistanceToNow(new Date(lastBooking.bookingDate), { addSuffix: true }),
@@ -79,7 +82,7 @@ export default function HistoryPage() {
                 }
             }));
 
-            setHistoryBusinesses(bizHistory);
+            setHistoryBusinesses(bizHistory as HistoryBusiness[]);
 
         } catch (error) {
             console.error("Failed to fetch history", error);

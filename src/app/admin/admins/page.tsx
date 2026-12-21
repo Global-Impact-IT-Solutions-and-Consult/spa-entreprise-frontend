@@ -112,7 +112,7 @@ export default function AdminAccountsPage() {
 
     setHeaderActions(
       <Button
-        className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+        className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
         onClick={() => setCreateOpen(true)}
       >
         <UserPlus className="h-4 w-4 mr-2" />
@@ -276,6 +276,7 @@ export default function AdminAccountsPage() {
     <div className="p-4 sm:p-6 md:p-8">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 mb-6">
         <div>
+          <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Access control</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Admin Management
           </h1>
@@ -484,7 +485,7 @@ function StatCard({
     tone === 'green'
       ? 'text-green-600'
       : tone === 'purple'
-        ? 'text-[#9333EA]'
+        ? 'text-[#8b5006]'
         : 'text-gray-900';
 
   return (
@@ -500,7 +501,7 @@ function StatCard({
 function AdminTypeBadge({ admin }: { admin: AdminAccount }) {
   if (admin.isSeededAdmin) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9333EA]/10 px-2.5 py-1 text-xs font-medium text-[#7e22ce]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e89d24]/10 px-2.5 py-1 text-xs font-medium text-[#8b5006]">
         <ShieldCheck className="h-3.5 w-3.5" />
         Seeded Super
       </span>
@@ -509,7 +510,7 @@ function AdminTypeBadge({ admin }: { admin: AdminAccount }) {
 
   if (admin.isSuperAdmin) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9333EA]/10 px-2.5 py-1 text-xs font-medium text-[#7e22ce]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e89d24]/10 px-2.5 py-1 text-xs font-medium text-[#8b5006]">
         <ShieldCheck className="h-3.5 w-3.5" />
         Super Admin
       </span>
@@ -715,7 +716,7 @@ function AdminFormDialog({
             </Button>
             <Button
               type="submit"
-              className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+              className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
               disabled={submitting}
             >
               {submitting

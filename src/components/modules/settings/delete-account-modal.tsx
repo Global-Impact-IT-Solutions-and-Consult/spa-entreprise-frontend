@@ -50,7 +50,7 @@ export function DeleteAccountModal({ open, onClose }: DeleteAccountModalProps) {
             logout();
             router.push("/");
             onClose();
-        } catch (error: any) {
+        } catch (error: unknown) {
             handleApiError(error, "Deletion Failed");
         } finally {
             setIsLoading(false);

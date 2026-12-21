@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { bookingService } from "@/services/booking.service";
+import { bookingService, Booking } from "@/services/booking.service";
+import { isAxiosError } from "axios";
 import { bookingPublicService, TimeSlot } from "@/services/booking-public.service";
 import Image from "next/image";
 import { useOnlineStatus } from "@/hooks/use-online-status";
@@ -20,7 +21,7 @@ export default function ReschedulePage() {
     const router = useRouter();
     const bookingId = params.bookingId as string;
 
-    const [booking, setBooking] = useState<any>(null);
+    const [booking, setBooking] = useState<Booking | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -69,7 +70,7 @@ export default function ReschedulePage() {
             try {
                 // Fetch user bookings and find this one
                 const res = await bookingService.getUserBookings({ limit: 100 });
-                const foundBooking = res.data.find((b: any) => b.id === bookingId);
+                const foundBooking = res.data.find((b: Booking) => b.id === bookingId);
 
                 if (foundBooking) {
                     setBooking(foundBooking);
@@ -144,11 +145,11 @@ export default function ReschedulePage() {
                 type: "success"
             });
             router.push("/my-bookings");
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Reschedule failed", error);
             toaster.create({
                 title: "Action Failed",
-                description: error?.response?.data?.message || "Could not reschedule at this time. Please try again.",
+                description: (isAxiosError<{ message?: string }>(error) && error.response?.data?.message) || "Could not reschedule at this time. Please try again.",
                 type: "error"
             });
         } finally {
@@ -176,7 +177,7 @@ export default function ReschedulePage() {
         return (
             <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center text-center px-4">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">Booking Not Found</h2>
-                <p className="text-gray-500 mb-6">We couldn't find the booking you want to reschedule.</p>
+                <p className="text-gray-500 mb-6">We couldn&apos;t find the booking you want to reschedule.</p>
                 <Button onClick={() => router.push("/my-bookings")} className="bg-[#E89D24] text-white font-bold h-12 px-6">
                     Return to Bookings
                 </Button>

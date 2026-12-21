@@ -75,7 +75,7 @@ export function AddToCalendarModal({ isOpen, onClose, booking }: AddToCalendarMo
                 break;
             case "Download iCal":
                 // Use the API endpoint for iCal download
-                window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/bookings/${booking.id}/calendar.ics`;
+                window.location.assign(`${process.env.NEXT_PUBLIC_API_URL}/bookings/${booking.id}/calendar.ics`);
                 break;
             default:
                 break;
@@ -95,7 +95,7 @@ export function AddToCalendarModal({ isOpen, onClose, booking }: AddToCalendarMo
                             <h2 className="text-xl font-semibold text-gray-900">Add to Calendar</h2>
                         </div>
                         <p className="text-gray-500 mx-auto text-sm">
-                            Don't forget your appointment! Add it to your calendar to stay organized.
+                            Don&apos;t forget your appointment! Add it to your calendar to stay organized.
                         </p>
                     </div>
 
@@ -121,7 +121,7 @@ export function AddToCalendarModal({ isOpen, onClose, booking }: AddToCalendarMo
                     <div className="my-4 p-6 bg-[#E8F1F2] rounded-2xl flex items-start gap-3 text-left">
                         <Info className="w-5 h-5 text-[#2B7A78] mt-0.5 shrink-0" />
                         <p className="text-sm text-[#2B7A78] leading-relaxed">
-                            <span className="font-bold">What's included in calendar event:</span> Service name, business name, date & time, location, booking ID, and a 15-minute reminder.
+                            <span className="font-bold">What&apos;s included in calendar event:</span> Service name, business name, date & time, location, booking ID, and a 15-minute reminder.
                         </p>
                     </div>
                 </div>

@@ -128,7 +128,7 @@ export function EditCategoryModal(props: EditCategoryModalProps) {
             </Button>
             <Button
               type="submit"
-              className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+              className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
               disabled={loading}
             >
               {loading ? 'Saving...' : 'Save Category'}

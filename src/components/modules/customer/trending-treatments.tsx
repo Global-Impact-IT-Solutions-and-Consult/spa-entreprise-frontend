@@ -30,8 +30,8 @@ export function TrendingTreatments() {
 
         fetchServices();
 
-        window.addEventListener('location:changed' as any, fetchServices);
-        return () => window.removeEventListener('location:changed' as any, fetchServices);
+        window.addEventListener('location:changed', fetchServices);
+        return () => window.removeEventListener('location:changed', fetchServices);
     }, []);
 
     if (services.length === 0 && !loading) return null;

@@ -5,8 +5,10 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
+type LightboxImage = string | { url: string; caption?: string | null };
+
 interface LightboxProps {
-    images: Array<string | { url: string; caption?: string | null }>;
+    images: Array<LightboxImage>;
     initialIndex: number;
     onClose: () => void;
 }
@@ -25,8 +27,8 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
         setIndex(initialIndex);
     }, [initialIndex]);
 
-    const getImageUrl = (item: any) => typeof item === 'string' ? item : item.url;
-    const getImageCaption = (item: any) => typeof item === 'string' ? null : item.caption;
+    const getImageUrl = (item: LightboxImage) => typeof item === 'string' ? item : item.url;
+    const getImageCaption = (item: LightboxImage) => typeof item === 'string' ? null : item.caption;
 
     const handlePrev = useCallback((e?: React.MouseEvent) => {
         e?.stopPropagation();

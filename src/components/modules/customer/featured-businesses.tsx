@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { BusinessDirectoryCard } from "@/components/modules/discovery/business-directory-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { businessService } from "@/services/business.service";
+import { businessService, type SpaSearchResult } from "@/services/business.service";
 
 export function FeaturedBusinesses() {
-    const [businesses, setBusinesses] = useState<any[]>([]);
+    const [businesses, setBusinesses] = useState<ComponentProps<typeof BusinessDirectoryCard>["business"][]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -27,7 +27,7 @@ export function FeaturedBusinesses() {
                     rating: b.averageRating || 0,
                     reviews: b.totalReviews || 0,
                     price: b.startingPrice,
-                    profileImage: (b as any).profileImage,
+                    profileImage: (b as SpaSearchResult & { profileImage?: string | null }).profileImage,
                     isOpen: true,
                     verified: true,
                 }));

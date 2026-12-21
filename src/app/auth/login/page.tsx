@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { isAxiosError } from 'axios';
 import { FiMail, FiLock } from 'react-icons/fi';
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import CustomInput from '@/components/ui/InputGroup';
 import { toaster } from "@/components/ui/toaster";
 import { authService } from '@/services/auth.service';
 import { businessService } from '@/services/business.service';
+import { workspace } from '@/services/workspace.service';
 import { useAuthStore } from '@/store/auth.store';
 import { useOnboardingStore } from '@/store/onboarding.store';
 import { AuthLayout } from '@/components/auth/AuthLayout';
@@ -130,9 +132,14 @@ function LoginContent() {
                 }
 
                 // If user is customer, redirect to homepage
+                if (data.user.role === 'staff') {
+                    router.push('/dashboard');
+                    return;
+                }
                 if (data.user.role === 'customer') {
                     toaster.create({ title: "Login successful", type: "success" });
-                    router.push('/');
+                    const member = await workspace.me().catch(() => null);
+                    router.push(member ? '/dashboard' : '/');
                     setIsLoading(false);
                     return;
                 }
@@ -146,8 +153,14 @@ function LoginContent() {
                     const businesses = await businessService.getMyBusinesses();
 
                     if (businesses && businesses.length > 0) {
-                        const business = businesses[0];
+                        const business = businesses.find(row => row.status?.toLowerCase() === 'approved') ?? businesses[0];
+                        useAuthStore.getState().updateUser({ businesses });
                         setBusinessId(business.id);
+
+                        if (business.status?.toLowerCase() === 'approved') {
+                            router.push('/dashboard');
+                            return;
+                        }
 
                         // Check business status
                         if (business.status === 'REJECTED' || business.status === 'SUSPENDED') {
@@ -178,9 +191,9 @@ function LoginContent() {
                 toaster.create({ title: "Login failed", description: "Invalid response from server", type: "error" });
             }
 
-        } catch (error: any) {
+        } catch (error: unknown) {
             // Route unverified users to the verification page
-            if (error?.response?.status === 403) {
+            if (isAxiosError(error) && error.response?.status === 403) {
                 toaster.create({ title: "Account not verified", description: "Please verify your email to continue.", type: "warning" });
                 router.push(`/auth/verify-email?email=${encodeURIComponent(email)}`);
                 return;

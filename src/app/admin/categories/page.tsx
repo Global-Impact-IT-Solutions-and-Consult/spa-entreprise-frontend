@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { isAxiosError } from 'axios';
 import { useAdminHeader } from '@/contexts/AdminHeaderContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -28,6 +29,12 @@ const SORT_OPTIONS: SelectOption[] = [
   { value: 'newest', label: 'Newest' },
   { value: 'oldest', label: 'Oldest' },
 ];
+
+function getApiErrorMessage(e: unknown) {
+  return isAxiosError<{ message?: string | string[] }>(e)
+    ? e.response?.data?.message
+    : undefined;
+}
 
 function formatDate(s: string) {
   try {
@@ -65,7 +72,7 @@ export default function AdminCategoriesPage() {
   useEffect(() => {
     setHeaderActions(
       <Button
-        className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+        className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
         onClick={() => setCreateOpen(true)}
       >
         <Plus className="h-4 w-4 mr-2" /> New Category
@@ -113,8 +120,8 @@ export default function AdminCategoriesPage() {
       await adminService.createServiceCategory(data);
       toaster.create({ title: 'Category created', type: 'success' });
       loadCategories();
-    } catch (e: any) {
-      const raw = e.response?.data?.message;
+    } catch (e: unknown) {
+      const raw = getApiErrorMessage(e);
       const msg = Array.isArray(raw)
         ? raw[0]
         : raw || 'Failed to create category.';
@@ -132,8 +139,8 @@ export default function AdminCategoriesPage() {
       toaster.create({ title: 'Category updated', type: 'success' });
       setSelectedCategory(null);
       loadCategories();
-    } catch (e: any) {
-      const raw = e.response?.data?.message;
+    } catch (e: unknown) {
+      const raw = getApiErrorMessage(e);
       const msg = Array.isArray(raw)
         ? raw[0]
         : raw || 'Failed to update category.';
@@ -149,8 +156,8 @@ export default function AdminCategoriesPage() {
       toaster.create({ title: 'Category deleted', type: 'success' });
       setSelectedCategory(null);
       loadCategories();
-    } catch (e: any) {
-      const raw = e.response?.data?.message;
+    } catch (e: unknown) {
+      const raw = getApiErrorMessage(e);
       const msg = Array.isArray(raw)
         ? raw[0]
         : raw || 'Failed to delete category.';
@@ -174,6 +181,7 @@ export default function AdminCategoriesPage() {
       {/* Title/subtitle left, summary cards right */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 mb-6">
         <div>
+          <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Catalogue</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Service Categories
           </h1>
@@ -236,7 +244,7 @@ export default function AdminCategoriesPage() {
             variant="ghost"
             size="sm"
             onClick={resetFilters}
-            className="text-[#9333EA] hover:text-[#7e22ce] hover:bg-[#9333EA]/10 sm:p-0 sm:h-auto font-medium w-full sm:w-auto justify-center"
+            className="text-[#8b5006] hover:text-[#6b3d04] hover:bg-[#e89d24]/10 sm:p-0 sm:h-auto font-medium w-full sm:w-auto justify-center"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
             Reset Filters
@@ -361,7 +369,7 @@ export default function AdminCategoriesPage() {
                 key={p}
                 variant={page === p ? 'default' : 'outline'}
                 size="icon"
-                className={`h-8 w-8 ${page === p ? 'bg-[#9333EA] hover:bg-[#7e22ce]' : ''}`}
+                className={`h-8 w-8 ${page === p ? 'bg-[#e89d24] hover:bg-[#f3b44a]' : ''}`}
                 onClick={() => setPage(p)}
               >
                 {p}

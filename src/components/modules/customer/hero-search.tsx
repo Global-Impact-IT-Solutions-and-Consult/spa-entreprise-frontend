@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { State, City, IState, ICity } from "country-state-city";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,6 @@ import { businessService, BusinessType } from "@/services/business.service";
 export function HeroSearch() {
     const router = useRouter();
     const [businessTypes, setBusinessTypes] = useState<BusinessType[]>([]);
-    const [states, setStates] = useState<IState[]>([]);
-    const [cities, setCities] = useState<ICity[]>([]);
-
     const [selectedState, setSelectedState] = useState("");
     const [city, setCity] = useState("");
     const [category, setCategory] = useState("");
@@ -30,21 +27,15 @@ export function HeroSearch() {
             }
         };
         fetchBusinessTypes();
-        setStates(State.getStatesOfCountry(countryCode));
     }, []);
 
-    useEffect(() => {
-        if (selectedState) {
-            const stateObj = states.find(s => s.name === selectedState);
-            if (stateObj) {
-                setCities(City.getCitiesOfState(countryCode, stateObj.isoCode));
-            } else {
-                setCities([]);
-            }
-        } else {
-            setCities([]);
-        }
-    }, [selectedState, states]);
+    const states = useMemo<IState[]>(() => State.getStatesOfCountry(countryCode), [countryCode]);
+
+    const cities = useMemo<ICity[]>(() => {
+        if (!selectedState) return [];
+        const stateObj = states.find(s => s.name === selectedState);
+        return stateObj ? City.getCitiesOfState(countryCode, stateObj.isoCode) : [];
+    }, [selectedState, states, countryCode]);
 
     const handleSearch = () => {
         const params = new URLSearchParams();

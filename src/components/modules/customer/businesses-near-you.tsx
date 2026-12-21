@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { BusinessDirectoryCard } from "@/components/modules/discovery/business-directory-card";
 import { BusinessRowCard } from "@/components/modules/discovery/business-row-card";
@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 
 export function BusinessesNearYou() {
     const { state, loading: locationLoading } = useUserLocation();
-    const [businesses, setBusinesses] = useState<any[]>([]);
+    const [businesses, setBusinesses] = useState<ComponentProps<typeof BusinessDirectoryCard>["business"][]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -34,7 +34,7 @@ export function BusinessesNearYou() {
 
                 const enrichedData = response.data || [];
                 
-                const mappedBusinesses = enrichedData.map((b: any) => ({
+                const mappedBusinesses = enrichedData.map((b) => ({
                     id: b.id,
                     slug: b.slug,
                     name: b.businessName,
@@ -43,7 +43,7 @@ export function BusinessesNearYou() {
                     rating: b.averageRating || 0,
                     reviews: b.totalReviews || 0,
                     price: b.startingPrice || "---",
-                    profileImage: b.profileImage,
+                    profileImage: "profileImage" in b ? b.profileImage : undefined,
                     primaryImageUrl: b.primaryImageUrl,
                     isOpen: true,
                     verified: true,
@@ -119,7 +119,7 @@ export function BusinessesNearYou() {
                         </div>
                         <h3 className="text-lg font-bold text-gray-900 mb-2">No businesses found in {state && state !== "Location unavailable" && state !== "Nigeria" ? `${state} State` : "your location"}</h3>
                         <p className="text-gray-500 text-sm mb-6">
-                            We couldn't find any wellness businesses registered in your state yet. Try changing your search query or browse our featured list.
+                            We couldn&apos;t find any wellness businesses registered in your state yet. Try changing your search query or browse our featured list.
                         </p>
                         <Link href="/businesses">
                             <Button className="bg-[#E89D24] hover:bg-[#E5A800] text-white font-bold px-6 py-2 h-10 rounded-lg">

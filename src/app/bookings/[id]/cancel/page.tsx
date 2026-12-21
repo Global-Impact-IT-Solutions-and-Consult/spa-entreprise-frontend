@@ -8,6 +8,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { isAxiosError } from "axios";
 import { bookingService, Booking } from "@/services/booking.service";
 import { businessService, Staff } from "@/services/business.service";
 import Image from "next/image";
@@ -200,11 +201,11 @@ export default function CancellationPage() {
                     type: "success"
                 });
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Cancellation failed", error);
             toaster.create({
                 title: "Action Failed",
-                description: error?.response?.data?.message || "Could not process cancellation. Please try again.",
+                description: (isAxiosError<{ message?: string }>(error) && error.response?.data?.message) || "Could not process cancellation. Please try again.",
                 type: "error"
             });
         } finally {
@@ -232,7 +233,7 @@ export default function CancellationPage() {
         return (
             <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center text-center px-4">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2 font-playfair">Appointment Not Found</h2>
-                <p className="text-gray-500 mb-6">We couldn't find the appointment details.</p>
+                <p className="text-gray-500 mb-6">We couldn&apos;t find the appointment details.</p>
                 <Button onClick={() => router.push("/my-bookings")} className="bg-[#E89D24] text-white font-bold h-12 px-6">
                     Return to Bookings
                 </Button>
@@ -321,10 +322,10 @@ export default function CancellationPage() {
 
                 <h1 className="text-2xl font-bold text-gray-900 font-inter mb-4">Cancellation Request Sent</h1>
                 <p className="text-gray-500 text-sm font-normal max-w-md mx-auto mb-5 leading-relaxed">
-                    We've notified <span className="font-bold text-[#E89D24]">{booking.businessName}</span> of your request. The business must confirm the cancellation before it's finalized.
+                    We&apos;ve notified <span className="font-bold text-[#E89D24]">{booking.businessName}</span> of your request. The business must confirm the cancellation before it&apos;s finalized.
                 </p>
 
-                <div className="text-gray-500 text-sm font-normal max-w-md mx-auto mb-10 leading-relaxed bg-[#F5F4EC] p-4 py-2 rounded-lg">You'll receive a notification and email once they respond.</div>
+                <div className="text-gray-500 text-sm font-normal max-w-md mx-auto mb-10 leading-relaxed bg-[#F5F4EC] p-4 py-2 rounded-lg">You&apos;ll receive a notification and email once they respond.</div>
 
                 <div className="w-full max-w-sm flex flex-col sm:flex-row items-center gap-2">
                     <Button
@@ -403,7 +404,7 @@ export default function CancellationPage() {
                             <div>
                                 <h3 className="text-blue-800 font-semibold mb-1 tracking-wide">Cancellation before appointment</h3>
                                 <p className="text-blue-700 text-sm font-medium leading-relaxed">
-                                    Since your appointment hasn't started yet, cancelling now will <strong>immediately cancel</strong> the booking. A 10% cancellation fee applies and the remainder will be refunded.
+                                    Since your appointment hasn&apos;t started yet, cancelling now will <strong>immediately cancel</strong> the booking. A 10% cancellation fee applies and the remainder will be refunded.
                                 </p>
                             </div>
                         </div>
@@ -505,7 +506,7 @@ export default function CancellationPage() {
                                 Confirmation Policy
                             </p>
                         </div>
-                        <p className="text-center text-[10px] text-gray-700">Your cancellation is pending business confirmation. We'll notify you once they review it.</p>
+                        <p className="text-center text-[10px] text-gray-700">Your cancellation is pending business confirmation. We&apos;ll notify you once they review it.</p>
                     </div>
                 </div>
             </main>

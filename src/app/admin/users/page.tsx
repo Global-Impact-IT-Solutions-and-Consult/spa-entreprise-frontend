@@ -136,7 +136,7 @@ export default function AdminUsersPage() {
     setHeaderActions(
       <>
         <Button
-          className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+          className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
           onClick={() => setCreateOpen(true)}
         >
           <UserPlus className="h-4 w-4 mr-2" />
@@ -436,6 +436,7 @@ export default function AdminUsersPage() {
       {/* Header left, stat cards right */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 mb-6">
         <div>
+          <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Management</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             User Management
           </h1>
@@ -478,7 +479,7 @@ export default function AdminUsersPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && submitSearch()}
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-[#9333EA]"
+            className="rounded-lg border border-gray-300 px-3 py-2 text-sm w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-[#e89d24]"
           />
           <Button variant="outline" size="sm" onClick={submitSearch} className="w-full sm:w-auto">
             Search
@@ -508,7 +509,7 @@ export default function AdminUsersPage() {
             variant="ghost"
             size="sm"
             onClick={resetFilters}
-            className="text-[#9333EA] hover:text-[#7e22ce] hover:bg-[#9333EA]/10 sm:ml-auto w-full sm:w-auto justify-center"
+            className="text-[#8b5006] hover:text-[#6b3d04] hover:bg-[#e89d24]/10 sm:ml-auto w-full sm:w-auto justify-center"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
             Reset Filters
@@ -673,7 +674,7 @@ export default function AdminUsersPage() {
                   key={p}
                   variant={page === p ? 'default' : 'outline'}
                   size="icon"
-                  className={`h-8 w-8 ${page === p ? 'bg-[#9333EA] hover:bg-[#7e22ce]' : ''}`}
+                  className={`h-8 w-8 ${page === p ? 'bg-[#e89d24] hover:bg-[#f3b44a]' : ''}`}
                   onClick={() => setPage(p)}
                 >
                   {p}

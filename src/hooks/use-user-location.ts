@@ -12,9 +12,16 @@ interface LocationCache {
   isManual?: boolean;
 }
 
+interface ReverseGeocodeResponse {
+  locality?: string;
+  city?: string;
+  principalSubdivision?: string;
+  [key: string]: unknown;
+}
+
 export function useUserLocation() {
   const [location, setLocation] = useState<string>("Detecting...");
-  const [address, setAddress] = useState<any>(null);
+  const [address, setAddress] = useState<ReverseGeocodeResponse | null>(null);
   const [state, setState] = useState<string>("");
   const [latitude, setLatitude] = useState<number | null>(null);
   const [longitude, setLongitude] = useState<number | null>(null);
@@ -94,7 +101,7 @@ export function useUserLocation() {
             throw new Error('Network response was not ok');
           }
           
-          const data = await response.json();
+          const data: ReverseGeocodeResponse = await response.json();
           
           // BigDataCloud provides 'locality' (e.g. Ibadan) and 'city' (e.g. Akinyele)
           // 'principalSubdivision' is the State (e.g. Oyo)
@@ -174,8 +181,8 @@ export function useUserLocation() {
       }
     };
 
-    window.addEventListener('location:changed' as any, handleLocationChange);
-    return () => window.removeEventListener('location:changed' as any, handleLocationChange);
+    window.addEventListener('location:changed', handleLocationChange);
+    return () => window.removeEventListener('location:changed', handleLocationChange);
   }, []);
 
   return { location, address, state, latitude, longitude, loading, error };

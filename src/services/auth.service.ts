@@ -1,5 +1,6 @@
 import apiClient from '@/lib/api-client';
 import Cookies from 'js-cookie';
+import { isAxiosError } from 'axios';
 
 // Types (You might want to move these to a separate types file)
 export interface LoginDto {
@@ -159,9 +160,13 @@ export const authService = {
     // Logout
     logout: async () => {
         try {
-            await apiClient.post('/auth/logout');
+            await apiClient.post('/auth/logout', undefined, { timeout: 5000 });
         } catch (error) {
-            console.error("Logout API call failed", error);
+            if (isAxiosError(error) && !error.response) {
+                console.warn("Could not reach the API to revoke the session. Signing out locally.");
+            } else {
+                console.error("Logout API call failed", error);
+            }
         } finally {
             Cookies.remove('accessToken');
             Cookies.remove('refreshToken');

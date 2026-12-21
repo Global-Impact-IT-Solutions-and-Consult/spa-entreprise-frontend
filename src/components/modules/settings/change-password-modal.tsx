@@ -99,7 +99,7 @@ export function ChangePasswordModal({ open, onClose, mfaEnabled = false }: Chang
             setFormData({ currentPassword: "", newPassword: "", confirmPassword: "" });
             setMfaCode(Array(6).fill(""));
             onClose();
-        } catch (error: any) {
+        } catch (error: unknown) {
             handleApiError(error, "Update Failed");
         } finally {
             setIsLoading(false);

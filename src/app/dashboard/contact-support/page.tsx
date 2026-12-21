@@ -38,10 +38,11 @@ export default function ContactSupportPage() {
                 type: "success",
             });
             setMessage("");
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const err = error as { response?: { data?: { message?: string } } } | null | undefined;
             toaster.create({
                 title: "Failed to Send",
-                description: error?.response?.data?.message || "Something went wrong. Please try again.",
+                description: err?.response?.data?.message || "Something went wrong. Please try again.",
                 type: "error",
             });
         } finally {
@@ -61,7 +62,7 @@ export default function ContactSupportPage() {
                         <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Contact Support</h1>
                         <p className="text-sm text-gray-500 mt-1">
                             Your account is currently pending verification.<br />
-                            Have questions? We're here to help.
+                            Have questions? We&apos;re here to help.
                         </p>
                     </div>
 
@@ -86,7 +87,7 @@ export default function ContactSupportPage() {
                                 placeholder="user@example.com"
                                 className="h-12 rounded-lg border-gray-200 bg-white focus-visible:ring-[#F59E0B]"
                             />
-                            <p className="text-[11px] text-gray-400">We'll reply to this address</p>
+                            <p className="text-[11px] text-gray-400">We&apos;ll reply to this address</p>
                         </div>
 
                         <div className="space-y-1.5">

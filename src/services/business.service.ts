@@ -624,7 +624,7 @@ export const businessService = {
 
     // Get Featured Businesses with starting prices (Parallel enrichment)
     getFeaturedBusinesses: async (limit: number = 4) => {
-        const params: Record<string, any> = { 
+        const params: Record<string, string | number> = { 
             limit, 
             sortBy: 'rating', 
             sortOrder: 'desc' 
@@ -635,7 +635,7 @@ export const businessService = {
                 const cachedLocation = localStorage.getItem('user_location_cache');
                 if (cachedLocation) {
                     const parsed = JSON.parse(cachedLocation);
-                    const isInvalid = (val: any) => 
+                    const isInvalid = (val: unknown) => 
                         !val || 
                         typeof val !== 'string' ||
                         val === "Detecting..." || 

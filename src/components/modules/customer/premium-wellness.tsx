@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { BusinessDirectoryCard } from "@/components/modules/discovery/business-directory-card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,7 +8,7 @@ import { businessService } from "@/services/business.service";
 import { useUserLocation } from "@/hooks/use-user-location";
 
 export function PremiumWellness() {
-    const [businesses, setBusinesses] = useState<any[]>([]);
+    const [businesses, setBusinesses] = useState<ComponentProps<typeof BusinessDirectoryCard>["business"][]>([]);
     const [loading, setLoading] = useState(true);
     const { location, loading: locationLoading } = useUserLocation();
 
@@ -25,7 +25,7 @@ export function PremiumWellness() {
 
                 const enrichedData = response.data || [];
                 
-                const mappedBusinesses = enrichedData.map((b: any) => ({
+                const mappedBusinesses = enrichedData.map((b) => ({
                     id: b.id,
                     slug: b.slug,
                     name: b.businessName,
@@ -34,7 +34,7 @@ export function PremiumWellness() {
                     rating: b.averageRating || 0,
                     reviews: b.totalReviews || 0,
                     price: b.startingPrice || "---",
-                    profileImage: b.profileImage,
+                    profileImage: "profileImage" in b ? b.profileImage : undefined,
                     primaryImageUrl: b.primaryImageUrl,
                     isOpen: true,
                     verified: true,
@@ -50,8 +50,8 @@ export function PremiumWellness() {
 
         fetchTopRated();
 
-        window.addEventListener('location:changed' as any, fetchTopRated);
-        return () => window.removeEventListener('location:changed' as any, fetchTopRated);
+        window.addEventListener('location:changed', fetchTopRated);
+        return () => window.removeEventListener('location:changed', fetchTopRated);
     }, []);
 
     if (businesses.length === 0 && !loading) return null;

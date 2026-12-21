@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { bookingPublicService } from "@/services/booking-public.service";
+import { bookingPublicService, TimeSlot } from "@/services/booking-public.service";
 import { bookingService } from "@/services/booking.service";
 import { paymentService } from "@/services/payment.service";
 import { Business, Service, Staff } from "@/services/business.service";
@@ -52,8 +52,8 @@ function BookingContent() {
     // Selection state
     const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null); // null means "Any"
     const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().split('T')[0]);
-    const [availableSlots, setAvailableSlots] = useState<any[]>([]);
-    const [selectedSlot, setSelectedSlot] = useState<any | null>(null);
+    const [availableSlots, setAvailableSlots] = useState<TimeSlot[]>([]);
+    const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
     const [deliveryType, setDeliveryType] = useState<"in_location" | "home_service">("in_location");
     const [instructions, setInstructions] = useState("");
     const [homeServiceAddress, setHomeServiceAddress] = useState("");
@@ -302,7 +302,7 @@ function BookingContent() {
                         <section className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
                             <div className="mb-6">
                                 <h2 className="text-lg font-bold mb-1">Select Your Barber</h2>
-                                <p className="text-sm text-gray-400">Choose your preferred barber or select "Any Available" for the fastest booking.</p>
+                                <p className="text-sm text-gray-400">Choose your preferred barber or select &quot;Any Available&quot; for the fastest booking.</p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -321,7 +321,7 @@ function BookingContent() {
                                     </div>
                                     <div className="flex-1 text-center pr-4">
                                         <h4 className="font-bold text-gray-900 text-sm">Any Available Barber</h4>
-                                        <p className="text-[10px] text-gray-400 mt-1 leading-relaxed">We'll assign the next available barber. Fastest booking option</p>
+                                        <p className="text-[10px] text-gray-400 mt-1 leading-relaxed">We&apos;ll assign the next available barber. Fastest booking option</p>
                                     </div>
                                 </div>
 
@@ -577,7 +577,7 @@ function BookingContent() {
                                         "Book Now"
                                     )}
                                 </Button>
-                                <p className="text-[8px] text-gray-400 text-center font-bold mt-3">You'll confirm payment on the next screen</p>
+                                <p className="text-[8px] text-gray-400 text-center font-bold mt-3">You&apos;ll confirm payment on the next screen</p>
                             </div>
                         </div>
                     </aside>

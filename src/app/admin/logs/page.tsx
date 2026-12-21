@@ -110,6 +110,7 @@ export default function AdminLogsPage() {
   return (
     <div className="p-4 sm:p-6 md:p-8">
       <div className="mb-6 md:mb-8">
+        <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Audit</p>
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
           Activity Logs
         </h1>
@@ -250,7 +251,7 @@ export default function AdminLogsPage() {
                 key={p}
                 variant={page === p ? 'default' : 'outline'}
                 size="icon"
-                className={`h-8 w-8 ${page === p ? 'bg-[#9333EA] hover:bg-[#7e22ce]' : ''}`}
+                className={`h-8 w-8 ${page === p ? 'bg-[#e89d24] hover:bg-[#f3b44a]' : ''}`}
                 onClick={() => setPage(p)}
               >
                 {p}

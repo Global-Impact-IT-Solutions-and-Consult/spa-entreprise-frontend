@@ -146,7 +146,7 @@ export function EditUserModal({
             </Button>
             <Button
               type="submit"
-              className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+              className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
               disabled={saving}
             >
               <Save className="h-4 w-4 mr-2" /> {saving ? 'Updating...' : 'Update User'}

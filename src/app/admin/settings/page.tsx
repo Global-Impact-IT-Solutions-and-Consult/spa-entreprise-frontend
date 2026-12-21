@@ -285,6 +285,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="p-4 sm:p-6 md:p-8 max-w-4xl">
       <div className="mb-6 md:mb-8">
+        <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Preferences</p>
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
           Settings
         </h1>
@@ -300,7 +301,7 @@ export default function AdminSettingsPage() {
           </h2>
           <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-6">
             <div className="relative">
-              <Avatar className="h-20 w-20 rounded-full bg-[#9333EA] text-white text-2xl">
+              <Avatar className="h-20 w-20 rounded-full bg-[#e89d24] text-white text-2xl">
                 {user?.profilePicture ? (
                   <AvatarImage src={user.profilePicture} alt="Profile picture" />
                 ) : null}
@@ -379,7 +380,7 @@ export default function AdminSettingsPage() {
               <div className="sm:col-span-2 flex justify-end">
                 <Button
                   type="submit"
-                  className="bg-[#9333EA] hover:bg-[#7e22ce]"
+                  className="bg-[#e89d24] hover:bg-[#f3b44a]"
                   disabled={loadingProfile}
                 >
                   {loadingProfile ? 'Saving...' : 'Save Changes'}
@@ -436,7 +437,7 @@ export default function AdminSettingsPage() {
               </div>
               <Button
                 type="submit"
-                className="bg-[#9333EA] hover:bg-[#7e22ce]"
+                className="bg-[#e89d24] hover:bg-[#f3b44a]"
                 disabled={loadingPassword}
               >
                 {loadingPassword ? 'Updating...' : 'Update Password'}
@@ -565,7 +566,7 @@ export default function AdminSettingsPage() {
           <div className="mt-4 flex justify-end">
             <Button
               onClick={handleSaveNotifications}
-              className="bg-[#9333EA] hover:bg-[#7e22ce]"
+              className="bg-[#e89d24] hover:bg-[#f3b44a]"
               disabled={loadingNotif}
             >
               {loadingNotif ? 'Saving...' : 'Save Preferences'}
@@ -634,7 +635,7 @@ export default function AdminSettingsPage() {
               </Button>
               <Button
                 type="button"
-                className="bg-[#9333EA] hover:bg-[#7e22ce]"
+                className="bg-[#e89d24] hover:bg-[#f3b44a]"
                 disabled={!mfaCode.trim() || mfaProcessing}
                 onClick={handleConfirmMfa}
               >

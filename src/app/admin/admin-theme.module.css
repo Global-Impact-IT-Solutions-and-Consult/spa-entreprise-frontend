@@ -1,0 +1,50 @@
+.theme {
+  --ink: #172b30;
+  --muted: #566a6c;
+  --gold: #e89d24;
+  --line: #e9e5dd;
+  font-family: var(--workspace-sans), sans-serif;
+}
+.theme :global(main h1),
+.theme :global(main h2),
+.theme :global(main h3) {
+  font-family: var(--workspace-heading), sans-serif;
+  color: var(--ink);
+}
+.theme :global(main h1) {
+  font-weight: 800;
+}
+.theme :global(.bg-card) {
+  border-color: var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px #44320e0d;
+}
+.theme :global(thead th) {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.theme :global(.bg-\[\#e89d24\]) {
+  color: #252317;
+}
+.mobileActions {
+  display: none;
+}
+@media (max-width: 770px) {
+  .desktopActions {
+    display: none !important;
+  }
+  .mobileActions {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 12px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobileActions > * {
+    flex-shrink: 0;
+  }
+}

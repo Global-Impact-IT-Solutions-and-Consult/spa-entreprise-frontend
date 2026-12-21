@@ -5,13 +5,14 @@ import CustomInput from "./InputGroup";
 import { Select } from "./select";
 import { isValidPhoneNumber, isValidLocalPhoneNumber } from "@/lib/validation";
 import { Phone } from "lucide-react";
+import type { IconType } from "react-icons";
 import { Country } from "country-state-city";
 import { Label } from "./label";
 import { cn } from "@/lib/utils";
 
 interface PhoneNumberInputProps extends Omit<React.ComponentProps<typeof CustomInput>, "value" | "onChange"> {
     value?: string;
-    onChange?: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
+    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onValidationChange?: (isValid: boolean) => void;
 }
 
@@ -79,7 +80,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
         const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
             const newCode = e.target.value;
             const newValue = `${newCode}${currentLocalNumber}`;
-            if (onChange) onChange({ target: { name: props.name, value: newValue } });
+            if (onChange) onChange({ target: { name: props.name, value: newValue } } as React.ChangeEvent<HTMLInputElement>);
             
             if (touched) {
                 const err = validatePhone(newValue, currentLocalNumber);
@@ -97,7 +98,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
             }
 
             const newValue = `${currentCountryCode}${val}`;
-            if (onChange) onChange({ target: { name: props.name, value: newValue } });
+            if (onChange) onChange({ target: { name: props.name, value: newValue } } as React.ChangeEvent<HTMLInputElement>);
 
             if (touched) {
                 const err = validatePhone(newValue, val);
@@ -139,7 +140,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
                             value={currentLocalNumber}
                             onChange={handleLocalNumberChange}
                             onBlur={handleBlur}
-                            leftIcon={Phone as any}
+                            leftIcon={Phone as unknown as IconType}
                             placeholder="800 123 4567"
                             className={cn(
                                 "h-[50px] rounded-xl", 

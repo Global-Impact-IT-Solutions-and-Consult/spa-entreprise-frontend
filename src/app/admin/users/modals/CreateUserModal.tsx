@@ -186,7 +186,7 @@ export function CreateUserModal({
             </Button>
             <Button
               type="submit"
-              className="bg-blue-600 hover:bg-blue-700 text-white"
+              className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
               disabled={submitting}
             >
               <UserPlus className="h-4 w-4 mr-2" />

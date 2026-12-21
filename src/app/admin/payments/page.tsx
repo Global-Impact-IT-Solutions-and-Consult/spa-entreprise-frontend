@@ -58,7 +58,7 @@ function escrowColor(s: string) {
     case 'success':
       return 'text-green-600';
     case 'held':
-      return 'text-[#9333EA]';
+      return 'text-[#8b5006]';
     case 'refunded':
       return 'text-red-600';
     default:
@@ -177,6 +177,7 @@ export default function AdminPaymentsPage() {
   return (
     <div className="p-4 sm:p-6 md:p-8">
       <div className="mb-6 md:mb-8">
+        <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Finance</p>
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
           Payments Management
         </h1>
@@ -187,7 +188,7 @@ export default function AdminPaymentsPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <Card className="bg-[#9333EA] text-white border-0">
+        <Card className="bg-[#e89d24] text-white border-0">
           <CardContent className="p-4">
             <p className="text-sm opacity-90">Total Revenue</p>
             <p className="text-2xl font-bold">
@@ -248,7 +249,7 @@ export default function AdminPaymentsPage() {
                   variant={trendPeriod === p ? 'default' : 'outline'}
                   size="sm"
                   className={
-                    trendPeriod === p ? 'bg-[#9333EA] hover:bg-[#7e22ce]' : ''
+                    trendPeriod === p ? 'bg-[#e89d24] hover:bg-[#f3b44a]' : ''
                   }
                   onClick={() => setTrendPeriod(p)}
                 >
@@ -263,7 +264,7 @@ export default function AdminPaymentsPage() {
                   className="flex-1 flex flex-col items-center gap-1"
                 >
                   <div
-                    className="w-full bg-[#9333EA]/20 rounded-t min-h-[4px]"
+                    className="w-full bg-[#e89d24]/20 rounded-t min-h-[4px]"
                     style={{ height: `${(val / maxRevenue) * 80}%` }}
                   />
                 </div>
@@ -446,7 +447,7 @@ export default function AdminPaymentsPage() {
                 key={p}
                 variant={page === p ? 'default' : 'outline'}
                 size="icon"
-                className={`h-8 w-8 ${page === p ? 'bg-[#9333EA] hover:bg-[#7e22ce]' : ''}`}
+                className={`h-8 w-8 ${page === p ? 'bg-[#e89d24] hover:bg-[#f3b44a]' : ''}`}
                 onClick={() => setPage(p)}
               >
                 {p}

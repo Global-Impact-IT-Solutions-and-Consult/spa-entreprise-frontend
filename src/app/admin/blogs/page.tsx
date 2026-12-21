@@ -86,7 +86,7 @@ export default function AdminBlogsPage() {
   useEffect(() => {
     setHeaderActions(
       <Button
-        className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+        className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
         onClick={() => setCreateOpen(true)}
       >
         <Plus className="h-4 w-4 mr-2" />
@@ -185,6 +185,7 @@ export default function AdminBlogsPage() {
     <div className="p-4 sm:p-6 md:p-8">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 mb-6">
         <div>
+          <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Content</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Blog Management
           </h1>
@@ -576,7 +577,7 @@ function BlogFormDialog({
             </Button>
             <Button
               type="submit"
-              className="bg-[#9333EA] hover:bg-[#7e22ce] text-white"
+              className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
               disabled={submitting}
             >
               {submitting ? 'Saving...' : blog ? 'Save Changes' : 'Create Blog'}

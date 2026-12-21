@@ -36,7 +36,7 @@ import { useAuthStore } from "@/store/auth.store";
 import { cn, validateImageFile, ACCEPTED_IMAGE_EXTENSIONS } from "@/lib/utils";
 import CustomInput from '@/components/ui/InputGroup';
 import PhoneNumberInput from '@/components/ui/PhoneNumberInput';
-import { businessService, BusinessImage } from "@/services/business.service";
+import { businessService, Business, BusinessImage } from "@/services/business.service";
 import { authService } from "@/services/auth.service";
 import { toaster } from "@/components/ui/toaster";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
@@ -147,7 +147,7 @@ export default function BusinessProfilePage() {
                 businessTypeCode: business.businessTypeCode || "spa",
                 description: business.description || "",
                 phone: business.phone || "",
-                email: (business as any).email || "",
+                email: business.email || "",
                 address: addressData?.address || "",
                 addressNote: addressData?.note || "",
                 facebookUrl: business.facebookUrl || "",
@@ -257,7 +257,7 @@ export default function BusinessProfilePage() {
         try {
             const res = await businessService.uploadProfileImage(businessId, file);
             setProfileImageUrl(res.profileImage);
-            updateUser({ ...(user as any), businesses: [{ ...(user?.businesses || []), profileImage: res.profileImage }] as any });
+            updateUser({ ...user, businesses: [{ ...(user?.businesses || []), profileImage: res.profileImage }] as unknown as Business[] });
             toaster.create({ title: 'Profile image updated', type: 'success' });
         } catch (error) {
             const err = error as { response?: { data?: { message?: string } } };
@@ -426,7 +426,7 @@ export default function BusinessProfilePage() {
             currency: selectedCountry.currency,
             latitude: selectedCountry.latitude,
             longitude: selectedCountry.longitude,
-            timezones: (selectedCountry as any).timezones || [],
+            timezones: selectedCountry.timezones || [],
         }));
 
         const stateObject = JSON.parse(JSON.stringify({
@@ -963,7 +963,7 @@ export default function BusinessProfilePage() {
 
             {activeTab === "QR Code" && (
                 <QrCodeDesignTab
-                    business={business}
+                    business={business as Business}
                     onUpdate={(updatedBusiness) => {
                         if (user && business) {
                             const updatedBusinesses = user.businesses
@@ -1064,7 +1064,7 @@ const presets: PresetPalette[] = [
     { name: "Elegant Gold", bg: "#1a1a1a", text: "#fbbf24" }
 ];
 
-function QrCodeDesignTab({ business, onUpdate }: { business: any; onUpdate: (updated: any) => void }) {
+function QrCodeDesignTab({ business, onUpdate }: { business: Business; onUpdate: (updated: Business) => void }) {
     const [bgColor, setBgColor] = useState(business?.qrCodeBackgroundColor || "#ff6b00");
     const [textColor, setTextColor] = useState(business?.qrCodeTextColor || "#ffffff");
     const [isSaving, setIsSaving] = useState(false);

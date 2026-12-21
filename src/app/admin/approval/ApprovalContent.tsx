@@ -362,6 +362,7 @@ export function ApprovalContent() {
     <div className="p-4 sm:p-6 md:p-8">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
         <div>
+          <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Review queue</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Approvals
           </h1>
@@ -384,7 +385,7 @@ export function ApprovalContent() {
           className={cn(
             'flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg font-medium text-sm',
             approvalType === 'business'
-              ? 'bg-[#9333EA] text-white'
+              ? 'bg-[#e89d24] text-white'
               : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200',
           )}
         >
@@ -402,7 +403,7 @@ export function ApprovalContent() {
           className={cn(
             'flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg font-medium text-sm',
             approvalType === 'service'
-              ? 'bg-[#9333EA] text-white'
+              ? 'bg-[#e89d24] text-white'
               : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200',
           )}
         >
@@ -439,9 +440,9 @@ export function ApprovalContent() {
                   className={cn(
                     'flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium',
                     statusFilter === value && value === 'ALL'
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-[#e89d24] text-white'
                       : statusFilter === value
-                        ? 'bg-[#9333EA] text-white'
+                        ? 'bg-[#e89d24] text-white'
                         : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200',
                   )}
                 >
@@ -617,7 +618,7 @@ export function ApprovalContent() {
                       size="icon"
                       className={cn(
                         pagination.page === pageNum &&
-                          'bg-[#9333EA] hover:bg-[#7e22ce]',
+                          'bg-[#e89d24] hover:bg-[#f3b44a]',
                       )}
                       onClick={() =>
                         setPagination((p) => ({ ...p, page: pageNum }))

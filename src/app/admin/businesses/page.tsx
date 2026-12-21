@@ -573,6 +573,7 @@ export default function AdminBusinessesPage() {
           {/* Header: title left, Total Business card right */}
           <div className="mb-6 md:mb-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
+              <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Businesses</p>
               <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                 Business/SPA Management
               </h1>
@@ -774,7 +775,7 @@ export default function AdminBusinessesPage() {
                             <button
                               type="button"
                               onClick={() => handleViewBusiness(business)}
-                              className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#9333EA]"
+                              className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#8b5006]"
                               title="View"
                             >
                               <Eye className="h-4 w-4" />
@@ -886,7 +887,7 @@ export default function AdminBusinessesPage() {
                         className={cn(
                           'h-8 w-8',
                           pagination.page === pageNum &&
-                            'bg-[#9333EA] hover:bg-[#7e22ce]',
+                            'bg-[#e89d24] hover:bg-[#f3b44a]',
                         )}
                         onClick={() => handlePageChange(pageNum)}
                       >
@@ -1088,7 +1089,7 @@ export default function AdminBusinessesPage() {
                     Owner Information
                   </h3>
                   <div className="border border-gray-200 rounded-lg p-5 flex items-start gap-5">
-                    <div className="h-14 w-14 rounded-full bg-[#9333EA] flex items-center justify-center text-white font-bold shrink-0 text-base">
+                    <div className="h-14 w-14 rounded-full bg-[#e89d24] flex items-center justify-center text-white font-bold shrink-0 text-base">
                       {(selectedBusiness.owner.firstName?.charAt(0) || '') +
                         (selectedBusiness.owner.lastName?.charAt(0) || '') ||
                         '?'}
@@ -1345,12 +1346,17 @@ function BusinessAccessDialog({
 }) {
   const [days, setDays] = useState(7);
   const [reason, setReason] = useState('');
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevMode, setPrevMode] = useState(mode);
 
-  useEffect(() => {
-    if (!open) return;
-    setDays(7);
-    setReason('');
-  }, [open, mode]);
+  if (open !== prevOpen || mode !== prevMode) {
+    setPrevOpen(open);
+    setPrevMode(mode);
+    if (open) {
+      setDays(7);
+      setReason('');
+    }
+  }
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -84,7 +84,7 @@ export function ServicesNearYou() {
                         </div>
                         <h3 className="text-lg font-bold text-gray-900 mb-2">No services found in {state || "your location"}</h3>
                         <p className="text-gray-500 text-sm mb-6">
-                            We couldn't find any services matching your location. You can view all services available or search in other areas.
+                            We couldn&apos;t find any services matching your location. You can view all services available or search in other areas.
                         </p>
                         <Link href="/discover">
                             <Button className="bg-[#E89D24] hover:bg-[#E5A800] text-white font-bold px-6 py-2 h-10 rounded-lg">

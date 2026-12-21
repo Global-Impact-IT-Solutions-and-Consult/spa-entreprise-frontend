@@ -31,7 +31,7 @@ export interface UserNotification {
     title: string;
     body: string;
     read: boolean;
-    metadata: Record<string, any>;
+    metadata: { bookingId?: string } & Record<string, unknown>;
     createdAt: string;
 }
 

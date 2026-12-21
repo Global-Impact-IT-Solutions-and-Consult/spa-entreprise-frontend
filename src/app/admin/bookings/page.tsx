@@ -338,6 +338,7 @@ export default function AdminBookingsPage() {
       {/* Title/subtitle left, stat cards top right (match User Management & Service Categories) */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 mb-6">
         <div>
+          <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Booking desk</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Bookings Management
           </h1>
@@ -441,7 +442,7 @@ export default function AdminBookingsPage() {
             variant="ghost"
             size="sm"
             onClick={resetFilters}
-            className="text-[#9333EA] hover:text-[#7e22ce] hover:bg-[#9333EA]/10 w-full sm:w-auto justify-center"
+            className="text-[#8b5006] hover:text-[#6b3d04] hover:bg-[#e89d24]/10 w-full sm:w-auto justify-center"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
             Reset Filters
@@ -547,7 +548,7 @@ export default function AdminBookingsPage() {
                         <button
                           type="button"
                           onClick={() => openDetails(row)}
-                          className="p-2 rounded-lg text-[#9333EA] hover:bg-[#9333EA]/10"
+                          className="p-2 rounded-lg text-[#8b5006] hover:bg-[#e89d24]/10"
                           title="View"
                         >
                           <Eye className="h-4 w-4" />
@@ -596,7 +597,7 @@ export default function AdminBookingsPage() {
                 key={p}
                 variant={page === p ? 'default' : 'outline'}
                 size="icon"
-                className={`h-8 w-8 ${page === p ? 'bg-[#9333EA] hover:bg-[#7e22ce]' : ''}`}
+                className={`h-8 w-8 ${page === p ? 'bg-[#e89d24] hover:bg-[#f3b44a]' : ''}`}
                 onClick={() => setPage(p)}
               >
                 {p}

@@ -83,7 +83,7 @@ export function UserDetailsModal({
 
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <Avatar className="h-14 w-14 rounded-full bg-[#9333EA] text-white text-lg font-semibold">
+                <Avatar className="h-14 w-14 rounded-full bg-[#e89d24] text-white text-lg font-semibold">
                   <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
                 <div>
@@ -253,7 +253,7 @@ export function UserDetailsModal({
               )}
               <Button
                 type="button"
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-[#e89d24] hover:bg-[#f3b44a] text-white"
                 onClick={() => {
                   onOpenChange(false);
                   onEdit(user);

@@ -286,6 +286,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="p-4 sm:p-6 md:p-8">
       <div className="mb-6 md:mb-8">
+        <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#895208]">Platform overview</p>
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
           Dashboard Overview
         </h1>
@@ -296,7 +297,7 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <Card className="border-0 shadow-sm bg-[#F5F3FF]">
+        <Card className="border-0 shadow-sm bg-[#fff4df]">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <div>
@@ -305,7 +306,7 @@ export default function AdminDashboardPage() {
                   {totalBusinesses.toLocaleString()}
                 </p>
               </div>
-              <div className="h-12 w-12 rounded-lg bg-[#9333EA] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg bg-[#e89d24] flex items-center justify-center">
                 <Building2 className="h-6 w-6 text-white" />
               </div>
             </div>
@@ -375,7 +376,7 @@ export default function AdminDashboardPage() {
                     className={
                       'px-3 py-1.5 text-sm rounded-lg ' +
                       (growthPeriod === p
-                        ? 'bg-[#9333EA] text-white'
+                        ? 'bg-[#e89d24] text-white'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200')
                     }
                   >
@@ -497,7 +498,7 @@ export default function AdminDashboardPage() {
               </h3>
               <Link
                 href="/admin/users"
-                className="text-sm text-[#9333EA] hover:underline"
+                className="text-sm text-[#8b5006] hover:underline"
               >
                 view all
               </Link>
@@ -510,7 +511,7 @@ export default function AdminDashboardPage() {
                     className="flex flex-col sm:flex-row sm:items-center gap-3 p-2 rounded-lg hover:bg-gray-50"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="h-10 w-10 rounded-full bg-[#9333EA] text-white flex items-center justify-center text-sm font-medium shrink-0">
+                    <div className="h-10 w-10 rounded-full bg-[#e89d24] text-white flex items-center justify-center text-sm font-medium shrink-0">
                       {initialsFromEmail(r.email)}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -561,7 +562,7 @@ export default function AdminDashboardPage() {
               </h3>
               <Link
                 href="/admin/logs"
-                className="text-sm text-[#9333EA] hover:underline"
+                className="text-sm text-[#8b5006] hover:underline"
               >
                 see all activity
               </Link>

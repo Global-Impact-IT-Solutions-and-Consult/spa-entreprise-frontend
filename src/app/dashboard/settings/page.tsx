@@ -8,7 +8,8 @@ import { useAuthStore } from "@/store/auth.store";
 import CustomInput from '@/components/ui/InputGroup';
 import PhoneNumberInput from '@/components/ui/PhoneNumberInput';
 import { userService, UpdateProfileDto } from '@/services/user.service';
-import { businessService } from '@/services/business.service';
+import { businessService, Business, UpdateProfileDto as UpdateBusinessProfileDto } from '@/services/business.service';
+import type { User as AuthUser } from '@/services/auth.service';
 import { toaster } from '@/components/ui/toaster';
 import Image from 'next/image';
 import { BiInfoCircle } from 'react-icons/bi';
@@ -16,6 +17,10 @@ import { useOnlineStatus } from '@/hooks/use-online-status';
 import { OfflineFallback } from '@/components/offline-fallback';
 
 type TabType = 'profile' | 'company' | 'notifications';
+
+type ApiError = { response?: { data?: { message?: string } } };
+
+type BusinessProfile = Business & { timezone?: string };
 
 // ─── Timezone options ──────────────────────────────────────────────────────────
 const TIMEZONES = [
@@ -82,7 +87,7 @@ export default function SettingsPage() {
 }
 
 // ─── User Profile Tab ──────────────────────────────────────────────────────────
-function UserProfileTab({ user, onUpdate }: { user: any; onUpdate: (user: any) => void }) {
+function UserProfileTab({ user, onUpdate }: { user: AuthUser | null; onUpdate: (user: Partial<AuthUser>) => void }) {
     const businessId = user?.businesses?.[0]?.id;
     const [formData, setFormData] = useState<UpdateProfileDto>({
         firstName: user?.firstName || '',
@@ -90,7 +95,7 @@ function UserProfileTab({ user, onUpdate }: { user: any; onUpdate: (user: any) =
         phone: user?.phone || '',
     });
     const [timezone, setTimezone] = useState('Africa/Lagos');
-    const [businessProfile, setBusinessProfile] = useState<any>(null);
+    const [businessProfile, setBusinessProfile] = useState<BusinessProfile | null>(null);
     const [avatarPreview, setAvatarPreview] = useState<string | null>(user?.profilePicture || null);
     const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
     const [showPasswordForm, setShowPasswordForm] = useState(false);
@@ -104,7 +109,7 @@ function UserProfileTab({ user, onUpdate }: { user: any; onUpdate: (user: any) =
         }
         if (businessId) {
             businessService.getBusinessProfile(businessId)
-                .then((profile: any) => {
+                .then((profile: BusinessProfile) => {
                     setBusinessProfile(profile);
                     if (profile?.timezone) setTimezone(profile.timezone);
                 })
@@ -133,7 +138,7 @@ function UserProfileTab({ user, onUpdate }: { user: any; onUpdate: (user: any) =
                 const ad = updateData.addressDetails || updateData.addressRelation;
 
                 // Ensure we only send fields UpdateProfileDto expects (omit id, timestamps etc)
-                const cleanData: any = {
+                const cleanData = {
                     businessTypeCode: updateData.businessTypeCode,
                     businessName: updateData.businessName,
                     phone: updateData.phone,
@@ -149,10 +154,11 @@ function UserProfileTab({ user, onUpdate }: { user: any; onUpdate: (user: any) =
                     operatingHours: updateData.operatingHours,
                     coverImage: updateData.coverImage
                 };
-                await businessService.updateProfile(businessId, cleanData);
+                await businessService.updateProfile(businessId, cleanData as UpdateBusinessProfileDto);
             }
             toaster.create({ title: 'Profile Updated', type: 'success' });
-        } catch (err: any) {
+        } catch (error: unknown) {
+            const err = error as ApiError;
             const message = err.response?.data?.message || 'Please try again.';
             toaster.create({ title: 'Update Failed', description: message, type: 'error' });
             console.error('Update Profile Error:', err.response?.data);
@@ -179,7 +185,8 @@ function UserProfileTab({ user, onUpdate }: { user: any; onUpdate: (user: any) =
             setAvatarPreview(res.profilePicture);
             onUpdate({ ...user, profilePicture: res.profilePicture });
             toaster.create({ title: 'Profile photo updated', type: 'success' });
-        } catch (err: any) {
+        } catch (error: unknown) {
+            const err = error as ApiError;
             toaster.create({ title: 'Upload failed', description: err.response?.data?.message || 'Please try again.', type: 'error' });
         } finally {
             setIsUploadingAvatar(false);
@@ -349,7 +356,8 @@ function PasswordForm({ onClose }: { onClose: () => void }) {
             await userService.changePassword({ currentPassword: passwords.currentPassword, newPassword: passwords.newPassword });
             toaster.create({ title: 'Password Changed', type: 'success' });
             onClose();
-        } catch (err: any) {
+        } catch (error: unknown) {
+            const err = error as ApiError;
             toaster.create({ title: 'Change Failed', description: err.response?.data?.message || 'Please try again.', type: 'error' });
         } finally {
             setIsSaving(false);
@@ -458,7 +466,8 @@ function CompanySettingTab() {
             setIsEditing(false);
             setShowForm(false);
             toaster.create({ title: 'Payout info saved', type: 'success' });
-        } catch (err: any) {
+        } catch (error: unknown) {
+            const err = error as ApiError;
             toaster.create({ title: 'Save failed', description: err.response?.data?.message || 'Please try again.', type: 'error' });
         } finally {
             setIsSaving(false);
@@ -633,7 +642,7 @@ function NotificationsTab() {
     useEffect(() => {
         if (!businessId) { setIsLoading(false); return; }
         businessService.getNotificationPreferences(businessId)
-            .then((data: any) => {
+            .then((data: Partial<NotifState>) => {
                 const {
                     emailNewBookingAlerts, emailPaymentNotifications,
                     emailReviewNotifications, emailSystemAlerts,
@@ -673,7 +682,8 @@ function NotificationsTab() {
         try {
             await businessService.updateNotificationPreferences(businessId, prefs);
             toaster.create({ title: 'Notifications Updated', type: 'success' });
-        } catch (err: any) {
+        } catch (error: unknown) {
+            const err = error as ApiError;
             toaster.create({ title: 'Save Failed', description: err.response?.data?.message || 'Please try again.', type: 'error' });
         } finally {
             setIsSaving(false);

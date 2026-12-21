@@ -6,7 +6,7 @@ import { Star, Wallet, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { bookingService } from "@/services/booking.service";
+import { bookingService, Booking } from "@/services/booking.service";
 import { reviewService } from "@/services/review.service";
 import { paymentService } from "@/services/payment.service";
 import { toaster } from "@/components/ui/toaster";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getFallbackImage } from "@/lib/image.utils";
-import { businessService } from "@/services/business.service";
+import { businessService, Staff } from "@/services/business.service";
 import { Skeleton } from "@/components/ui/skeleton";
 import Image from "next/image";
 
@@ -27,8 +27,8 @@ export default function ReviewPage() {
     const [hoveredRating, setHoveredRating] = useState(0);
     const [comment, setComment] = useState("");
     const [tipAmount, setTipAmount] = useState("");
-    const [booking, setBooking] = useState<any>(null);
-    const [staff, setStaff] = useState<any>(null);
+    const [booking, setBooking] = useState<Booking | null>(null);
+    const [staff, setStaff] = useState<Staff | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -38,7 +38,7 @@ export default function ReviewPage() {
             try {
                 // 1. Get the booking
                 const res = await bookingService.getUserBookings({ limit: 100 });
-                const foundBooking = res.data.find((b: any) => b.id === bookingId);
+                const foundBooking = res.data.find((b: Booking) => b.id === bookingId);
 
                 if (foundBooking) {
                     setBooking(foundBooking);
@@ -140,7 +140,7 @@ export default function ReviewPage() {
             <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8">
                 <div className="max-w-xl w-full text-center mb-12">
                     <h1 className="text-3xl md:text-4xl font-black text-gray-900 font-playfair mb-3">How was your experience?</h1>
-                    <p className="text-gray-400 font-medium tracking-widest text-[10px] md:text-xs">We'd love to hear your feedback</p>
+                    <p className="text-gray-400 font-medium tracking-widest text-[10px] md:text-xs">We&apos;d love to hear your feedback</p>
                 </div>
 
                 {/* Review Card */}

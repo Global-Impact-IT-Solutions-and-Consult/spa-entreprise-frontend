@@ -32,7 +32,7 @@ export function MFAModal({ open, onClose, mode, onSuccess }: MFAModalProps) {
         try {
             const data = await authService.setupMfa();
             setSetupData(data);
-        } catch (error: any) {
+        } catch (error: unknown) {
             handleApiError(error, "Setup Failed");
             onClose();
         } finally {
@@ -52,7 +52,7 @@ export function MFAModal({ open, onClose, mode, onSuccess }: MFAModalProps) {
             toaster.create({ title: "MFA enabled successfully", type: "success" });
             onSuccess();
             onClose();
-        } catch (error: any) {
+        } catch (error: unknown) {
             handleApiError(error, "Verification Failed");
         } finally {
             setIsLoading(false);
@@ -71,7 +71,7 @@ export function MFAModal({ open, onClose, mode, onSuccess }: MFAModalProps) {
             toaster.create({ title: "MFA disabled successfully", type: "success" });
             onSuccess();
             onClose();
-        } catch (error: any) {
+        } catch (error: unknown) {
             handleApiError(error, "Disable Failed");
         } finally {
             setIsLoading(false);

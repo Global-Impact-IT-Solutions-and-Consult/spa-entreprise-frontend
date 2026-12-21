@@ -195,8 +195,9 @@ export default function DashboardNotificationsPage() {
 
     const getNotificationBody = (notif: UserNotification) => {
         if (typeof notif.body === 'string') return notif.body;
-        if (notif.body && typeof notif.body === 'object' && 'message' in notif.body && typeof (notif.body as any).message === 'string') {
-            return (notif.body as any).message;
+        const body: unknown = notif.body;
+        if (body && typeof body === 'object' && 'message' in body && typeof body.message === 'string') {
+            return body.message;
         }
         return '';
     };

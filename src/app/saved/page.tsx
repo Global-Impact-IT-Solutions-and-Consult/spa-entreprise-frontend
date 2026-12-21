@@ -17,11 +17,32 @@ import { useOnlineStatus } from "@/hooks/use-online-status";
 import { isNetworkError } from "@/lib/api";
 import { OfflineFallback } from "@/components/offline-fallback";
 
+type SavedBusiness = React.ComponentProps<typeof SavedBusinessCard>["business"];
+type SavedService = React.ComponentProps<typeof ServiceCard>["service"];
+
+interface FavoriteService extends Partial<SavedService> {
+    averageRating?: number | string;
+    totalReviews?: number;
+    business?: {
+        id?: string;
+        slug?: string;
+        businessName?: string;
+        city?: string | { name?: string };
+    };
+}
+
+interface FavoriteEntry {
+    businessId?: string;
+    business?: Partial<SavedBusiness>;
+    serviceId?: string;
+    service?: FavoriteService;
+}
+
 export default function SavedPage() {
     const { isAuthenticated } = useAuthStore();
     const [activeTab, setActiveTab] = useState<"businesses" | "services">("businesses");
-    const [savedBusinesses, setSavedBusinesses] = useState<any[]>([]);
-    const [savedServices, setSavedServices] = useState<any[]>([]);
+    const [savedBusinesses, setSavedBusinesses] = useState<SavedBusiness[]>([]);
+    const [savedServices, setSavedServices] = useState<SavedService[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const isOnline = useOnlineStatus();
 
@@ -46,41 +67,41 @@ export default function SavedPage() {
 
             // Assuming data structure: { businesses: [...], services: [...] }
             // If data is array (old format), we might need to filter or map
-            const bizList = Array.isArray(data?.businesses) ? data.businesses :
-                (Array.isArray(data) ? data.filter((f: any) => f.businessId && f.business) : []);
+            const bizList: FavoriteEntry[] = Array.isArray(data?.businesses) ? data.businesses :
+                (Array.isArray(data) ? data.filter((f: FavoriteEntry) => f.businessId && f.business) : []);
 
-            const serviceList = Array.isArray(data?.services) ? data.services :
-                (Array.isArray(data) ? data.filter((f: any) => f.serviceId && f.service) : []);
+            const serviceList: FavoriteEntry[] = Array.isArray(data?.services) ? data.services :
+                (Array.isArray(data) ? data.filter((f: FavoriteEntry) => f.serviceId && f.service) : []);
 
-            setSavedBusinesses(bizList.map((f: any) => ({
+            setSavedBusinesses(bizList.map((f) => ({
                 ...(f.business || {}),
                 id: f.businessId,
                 // Add default fields if missing
                 startingPrice: f.business?.startingPrice || 3000,
                 isOpen: true,
                 isVerified: true
-            })));
+            }) as SavedBusiness));
 
-            setSavedServices(serviceList.map((f: any) => {
-                const s = f.service || {};
+            setSavedServices(serviceList.map((f) => {
+                const s: FavoriteService = f.service || {};
                 return {
                     ...s,
                     id: f.serviceId || s.id,
                     businessId: s.businessId || s.business?.id,
                     businessSlug: s.business?.slug || s.businessSlug || null,
                     businessName: s.business?.businessName || "Wellness Business",
-                    location: s.business?.city?.name || s.business?.city || "Lagos",
+                    location: (s.business?.city as { name?: string } | undefined)?.name || s.business?.city || "Lagos",
                     imageUrl: s.imageUrl || "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80",
                     category: s.category || { id: "1", name: "Wellness" },
                     rating: s.averageRating || 4.5,
                     reviews: s.totalReviews || 120,
                     deliveryType: s.deliveryType || "both"
-                };
+                } as SavedService;
             }));
 
             // Sync the store with the initially fetched IDs
-            const bizIds = bizList.map((f: any) => f.businessId).filter(Boolean);
-            const servIds = serviceList.map((f: any) => f.serviceId).filter(Boolean);
+            const bizIds = bizList.map((f) => f.businessId).filter((id): id is string => Boolean(id));
+            const servIds = serviceList.map((f) => f.serviceId).filter((id): id is string => Boolean(id));
             setBusinessIds(bizIds);
             setServiceIds(servIds);
         } catch (error) {

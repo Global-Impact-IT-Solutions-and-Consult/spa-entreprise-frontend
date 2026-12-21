@@ -10,7 +10,7 @@ import { MobileFooterStrip } from "@/components/modules/customer/mobile-footer-s
 import { CustomerBottomNav } from "@/components/modules/customer/customer-bottom-nav";
 import { BusinessDirectoryCard } from "@/components/modules/discovery/business-directory-card";
 import { BusinessRowCard } from "@/components/modules/discovery/business-row-card";
-import { businessService, BusinessType, isBusinessOpen } from "@/services/business.service";
+import { businessService, BusinessType, isBusinessOpen, OperatingHours, SearchSpasParams } from "@/services/business.service";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthStore } from '@/store/auth.store';
 import { useFavoritesStore } from '@/store/favorites.store';
@@ -21,13 +21,26 @@ import { AdvanceFilterModal, AdvancedFiltersState } from "@/components/modules/d
 import { useOnlineStatus } from "@/hooks/use-online-status";
 import { OfflineFallback } from "@/components/offline-fallback";
 
+type DirectoryBusiness = React.ComponentProps<typeof BusinessDirectoryCard>["business"] & {
+    status?: string;
+    operatingHours?: OperatingHours;
+    availableDeliveryTypes?: string[];
+};
+
+interface FavoriteItem {
+    serviceId?: string;
+    service?: { id?: string };
+    businessId?: string;
+    business?: { id?: string };
+}
+
 function BusinessDirectoryContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
 
     // State for data
     const PAGE_SIZE = 12;
-    const [businesses, setBusinesses] = useState<any[]>([]);
+    const [businesses, setBusinesses] = useState<DirectoryBusiness[]>([]);
     const [businessTypes, setBusinessTypes] = useState<BusinessType[]>([]);
     const [loading, setLoading] = useState(true);
     const [loadingMore, setLoadingMore] = useState(false);
@@ -119,16 +132,16 @@ function BusinessDirectoryContent() {
                 
                 // Extract Services
                 const serviceList = Array.isArray(res?.services) ? res.services : 
-                                   (Array.isArray(res) ? res.filter((f: any) => f.serviceId) : []);
-                serviceList.forEach((item: any) => {
+                                   (Array.isArray(res) ? res.filter((f: FavoriteItem) => f.serviceId) : []);
+                serviceList.forEach((item: FavoriteItem) => {
                     if (item.serviceId) sIds.push(item.serviceId);
                     else if (item.service?.id) sIds.push(item.service.id);
                 });
 
                 // Extract Businesses
                 const businessList = Array.isArray(res?.businesses) ? res.businesses : 
-                                    (Array.isArray(res) ? res.filter((f: any) => f.businessId) : []);
-                businessList.forEach((item: any) => {
+                                    (Array.isArray(res) ? res.filter((f: FavoriteItem) => f.businessId) : []);
+                businessList.forEach((item: FavoriteItem) => {
                     if (item.businessId) bIds.push(item.businessId);
                     else if (item.business?.id) bIds.push(item.business.id);
                 });
@@ -147,7 +160,7 @@ function BusinessDirectoryContent() {
         else setLoading(true);
 
         try {
-            const params: any = {
+            const params: SearchSpasParams = {
                 page,
                 limit: PAGE_SIZE,
                 sortBy: 'rating',
@@ -179,11 +192,11 @@ function BusinessDirectoryContent() {
             const response = await businessService.searchSpasWithEnrichment(params);
             
             // Client-side fallback for delivery types (since backend doesn't support it yet)
-            let finalData = response.data;
+            let finalData = response.data as unknown as DirectoryBusiness[];
             if (activeFilter === "In-Store") {
-                finalData = finalData.filter((b: any) => b.availableDeliveryTypes?.includes('in_location_only') || b.availableDeliveryTypes?.includes('both'));
+                finalData = finalData.filter((b) => b.availableDeliveryTypes?.includes('in_location_only') || b.availableDeliveryTypes?.includes('both'));
             } else if (activeFilter === "Home Service") {
-                finalData = finalData.filter((b: any) => b.availableDeliveryTypes?.includes('home_service') || b.availableDeliveryTypes?.includes('both'));
+                finalData = finalData.filter((b) => b.availableDeliveryTypes?.includes('home_service') || b.availableDeliveryTypes?.includes('both'));
             }
 
             if (append) {
@@ -431,7 +444,7 @@ function BusinessDirectoryContent() {
                         </div>
                     ) : businesses.length > 0 ? (
                         <div className="md:hidden space-y-3 mb-8">
-                            {businesses.map((business: any) => (
+                            {businesses.map((business) => (
                                 <BusinessRowCard
                                     key={business.id}
                                     business={{
@@ -466,7 +479,7 @@ function BusinessDirectoryContent() {
                         </div>
                     ) : businesses.length > 0 ? (
                         <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                            {businesses.map((business: any) => (
+                            {businesses.map((business) => (
                                 <BusinessDirectoryCard
                                     key={business.id}
                                     business={{
