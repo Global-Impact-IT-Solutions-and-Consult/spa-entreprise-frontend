@@ -1599,6 +1599,7 @@ export function BusinessWorkspace({
               <Panel title={cash ? 'Close cash session' : 'Open cash session'}>
                 {cash ? (
                   <form
+                    key="close"
                     className={styles.form}
                     onSubmit={(e) =>
                       submit(
@@ -1638,6 +1639,7 @@ export function BusinessWorkspace({
                   </form>
                 ) : (
                   <form
+                    key="open"
                     className={styles.form}
                     onSubmit={(e) =>
                       submit(
