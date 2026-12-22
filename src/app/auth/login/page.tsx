@@ -123,6 +123,14 @@ function LoginContent() {
                 // Store user in auth store
                 setAuthStore(data.user, data.accessToken, data.refreshToken || '');
 
+                const redirect = searchParams.get('redirect');
+                if (redirect?.startsWith('/') && !redirect.startsWith('//')) {
+                    toaster.create({ title: "Login successful", type: "success" });
+                    router.push(redirect);
+                    setIsLoading(false);
+                    return;
+                }
+
                 // If user is admin, redirect directly to admin dashboard (bypass onboarding)
                 if (data.user.role === 'admin') {
                     toaster.create({ title: "Login successful", type: "success" });

@@ -288,6 +288,7 @@ export function BusinessWorkspace({
   const [linkLookup, setLinkLookup] = useState('');
   const [linkUser, setLinkUser] = useState<StaffUserMatch | null>(null);
   const [unlink, setUnlink] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState('');
   const [anonymous, setAnonymous] = useState(false);
   const [counted, setCounted] = useState('');
   const [modal, setModal] = useState<{
@@ -337,6 +338,7 @@ export function BusinessWorkspace({
     setLinkLookup('');
     setLinkUser(null);
     setUnlink(false);
+    setInviteEmail('');
     transaction.current = null;
     setModal(next);
   }
@@ -1813,7 +1815,7 @@ export function BusinessWorkspace({
                     s.name,
                     label(s.staffRoleType),
                     s.isActive ? 'Active' : 'Inactive',
-                    s.userId ? 'Linked' : 'Unlinked',
+                    s.userId ? 'Linked' : s.pendingInvite ? 'Invited' : 'Unlinked',
                     <button key="edit"
                       className={styles.light}
                       onClick={() => openModal({ type: 'staff', staff: s })}
@@ -2148,6 +2150,46 @@ export function BusinessWorkspace({
                 </p>
                 {linkUser?.alreadyLinked && linkUser.linkedStaffId !== modal.staff.id && (
                   <p className={styles.error} role="alert">This account is already linked to another staff profile.</p>
+                )}
+                {!modal.staff.userId && !linkUser && (
+                  modal.staff.pendingInvite ? (
+                    <div className={styles.field}>
+                      <span>Invite</span>
+                      <p>
+                        Sent to {modal.staff.pendingInvite.email} · expires{' '}
+                        {new Date(modal.staff.pendingInvite.expiresAt).toLocaleDateString('en-NG')}
+                      </p>
+                      <div className={styles.actions}>
+                        <button type="button" className={styles.light} disabled={busy} onClick={() => void mutate(() => workspace.inviteStaff(businessId, modal.staff!.id, modal.staff!.pendingInvite!.email), 'Invite resent.')}>
+                          Resend invite
+                        </button>
+                        <button type="button" className={styles.light} disabled={busy} onClick={() => void mutate(() => workspace.revokeInvite(businessId, modal.staff!.id), 'Invite revoked.')}>
+                          Revoke invite
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <Field label="No account yet? Invite by email">
+                        <input
+                          type="email"
+                          value={inviteEmail}
+                          onChange={(e) => setInviteEmail(e.target.value)}
+                          placeholder="jane@example.com"
+                        />
+                      </Field>
+                      <div className={styles.actions}>
+                        <button
+                          type="button"
+                          className={styles.light}
+                          disabled={busy || !/^\S+@\S+\.\S+$/.test(inviteEmail.trim())}
+                          onClick={() => void mutate(() => workspace.inviteStaff(businessId, modal.staff!.id, inviteEmail.trim()), `Invite sent to ${inviteEmail.trim()}.`)}
+                        >
+                          Send invite
+                        </button>
+                      </div>
+                    </>
+                  )
                 )}
                 <Field label="Staff role">
                   <select name="role" defaultValue={modal.staff.staffRoleType}>

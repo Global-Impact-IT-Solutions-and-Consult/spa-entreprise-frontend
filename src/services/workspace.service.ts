@@ -1,6 +1,7 @@
 import apiClient from '@/lib/api-client';
 import type { Booking } from './booking.service';
 import type { Staff } from './business.service';
+import type { AuthResponse } from './auth.service';
 
 export type WorkspaceStaff = Staff & {
   businessId: string;
@@ -9,7 +10,21 @@ export type WorkspaceStaff = Staff & {
   isActive: boolean;
   staffRoleType: string;
   permissions: Record<string, boolean>;
+  pendingInvite?: StaffInvite | null;
 };
+export interface StaffInvite {
+  id: string;
+  email: string;
+  expiresAt: string;
+  createdAt: string;
+}
+export interface StaffInviteDetails {
+  email: string;
+  businessName: string;
+  staffName: string;
+  expiresAt: string;
+  accountExists: boolean;
+}
 export type WorkspaceBooking = Booking & {
   channel: string;
   guestCustomer?: { fullName?: string; isAnonymous?: boolean };
@@ -171,6 +186,10 @@ export const workspace = {
     (await apiClient.get<WorkspaceStaff[]>(spa(id) + '/staff')).data,
   updateStaff: async (id: string, staff: string, data: object) =>
     apiClient.put(spa(id) + '/staff/' + staff, data),
+  inviteStaff: async (id: string, staff: string, email: string) =>
+    (await apiClient.post<StaffInvite>(spa(id) + '/staff/' + staff + '/invite', { email })).data,
+  revokeInvite: async (id: string, staff: string) =>
+    apiClient.delete(spa(id) + '/staff/' + staff + '/invite'),
   entries: async (id: string, kind: string) =>
     (
       await apiClient.get<WorkspaceEntry[]>(
@@ -186,4 +205,13 @@ export const workspace = {
       : apiClient.post(spa(id) + '/workspace-entries/' + kind, data),
   deleteEntry: async (id: string, kind: string, entry: string) =>
     apiClient.delete(spa(id) + '/workspace-entries/' + kind + '/' + entry),
+};
+const invite = (token: string) => '/staff-invites/' + encodeURIComponent(token);
+export const staffInvites = {
+  get: async (token: string) =>
+    (await apiClient.get<StaffInviteDetails>(invite(token))).data,
+  acceptNew: async (token: string, data: { firstName: string; lastName: string; password: string; phone?: string }) =>
+    (await apiClient.post<AuthResponse>(invite(token) + '/accept-new', data)).data,
+  accept: async (token: string) =>
+    (await apiClient.post<WorkspaceStaff>(invite(token) + '/accept')).data,
 };
